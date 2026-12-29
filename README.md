@@ -4,8 +4,8 @@ Plan a cross stitch cover for a notebook. See the stitches on the cover in color
 
 ## Get the app
 
-- **Windows:** [download Panana-x-Bread-Windows.exe](https://github.com/azhu-cc/stitch-journals/releases/latest/download/Panana-x-Bread-Windows.exe)
-- **Mac:** [download Panana-x-Bread-Mac.dmg](https://github.com/azhu-cc/stitch-journals/releases/latest/download/Panana-x-Bread-Mac.dmg)
+- **Windows:** [download Panana-x-Bread-Windows.exe](https://github.com/azhu-cc/cross-stitches/releases/latest/download/Panana-x-Bread-Windows.exe)
+- **Mac:** [download Panana-x-Bread-Mac.dmg](https://github.com/azhu-cc/cross-stitches/releases/latest/download/Panana-x-Bread-Mac.dmg)
 
 The app works without internet. It isn't signed with a paid certificate, so your computer will warn you the first time you open it:
 
