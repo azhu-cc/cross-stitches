@@ -1,0 +1,17 @@
+# Private notes
+CLAUDE.md
+
+# Downloaded packages and finished builds
+node_modules/
+desktop/web/
+desktop/release/
+.wrangler/
+
+# Passwords and keys
+.env
+.env.*
+.dev.vars
+
+# Files the computer makes by itself
+.DS_Store
+Thumbs.db

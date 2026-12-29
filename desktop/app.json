@@ -1,0 +1,13 @@
+{
+  "name": "panana x bread",
+  "file": "Panana-x-Bread",
+  "id": "cc.azhu.stitches",
+  "category": "public.app-category.graphics-design",
+  "build": "",
+  "web": ".",
+  "only": ["index.html", "css", "fonts", "img", "js"],
+  "camera": false,
+  "width": 1280,
+  "height": 880,
+  "background": "#fffcf3"
+}

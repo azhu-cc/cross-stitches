@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>panana x bread</title>
+  <meta name="description" content="Plan cross stitch covers for notebooks: set your journal size, add letters and little fruits, veggies, fish, leaves and flowers, see the crosses on the cover, and print a true-size template to lay on top.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23fbdc7c'/%3E%3Cpath d='M4 4l8 8M12 4l-8 8' stroke='%23e8809c' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <div class="page">
+    <h1>
+      <span class="stitched">panana</span>
+      <svg viewBox="0 0 24 24" role="img" aria-label="x" fill="none" stroke-linecap="round" stroke-width="6"><path d="M20 4 4 20" stroke="#f4b3c3"/><path d="M4 4 20 20" stroke="#e8809c"/></svg>
+      <span class="stitched">bread</span>
+    </h1>
+    <nav aria-label="Sections">
+      <a href="#journals">Journals</a>
+      <a href="#letters">Letters</a>
+      <a href="#designs">Designs</a>
+      <a href="#draw">Draw</a>
+    </nav>
+  </div>
+</header>
+
+<main class="page">
+  <!-- Journals: the cover on the left, its tools on the right -->
+  <section id="section-journals">
+    <div class="shelf">
+      <div id="journal-tabs" role="group" aria-label="Your journals">Opening your journals…</div>
+      <div id="journal-tools" inert>
+        <button id="new-journal">New<span class="wide"> journal</span></button>
+        <button id="copy-journal" title="Copy this journal">Copy</button>
+        <button id="rename-journal">Rename</button>
+        <button id="delete-journal">Delete</button>
+        <span class="small" id="journal-count"></span>
+      </div>
+    </div>
+    <div class="bench" id="bench" inert>
+      <div id="desk">
+        <div class="row" id="view-tools">
+          <div class="segment" role="group" aria-label="Side to show">
+            <button data-view="front">Front</button>
+            <button data-view="back">Back</button>
+            <button data-view="all">Whole<span class="wide"> cover</span></button>
+          </div>
+          <button id="chart-look">Grid<span class="wide"> view</span></button>
+          <button id="undo">Undo</button>
+        </div>
+        <div id="stage">
+          <canvas id="board" tabindex="0" role="application" aria-label="Journal cover. Click a piece, then use the arrow keys to move it and Delete to remove it."></canvas>
+        </div>
+        <p id="empty-hint">Your cover is empty. <button class="link" data-open="letters">Add a name</button> or <button class="link" data-open="designs">pick a design</button> to start.</p>
+        <p id="tap-hint">Tap a piece to move, turn, resize or recolor it.</p>
+        <div id="piece-tools" role="toolbar" aria-label="Selected piece" hidden>
+          <div class="segment" role="group" aria-label="Move one stitch">
+            <button data-act="left" aria-label="Move left">←</button>
+            <button data-act="right" aria-label="Move right">→</button>
+            <button data-act="up" aria-label="Move up">↑</button>
+            <button data-act="down" aria-label="Move down">↓</button>
+          </div>
+          <button data-act="center">Center</button>
+          <button data-act="turn">Turn</button>
+          <button data-act="smaller">Smaller</button>
+          <button data-act="bigger">Bigger</button>
+          <button data-act="copy">Copy</button>
+          <button data-act="remove">Remove</button>
+        </div>
+        <p id="problem" role="status" hidden></p>
+        <p class="small" id="count" role="status"></p>
+        <details id="piece-more" hidden>
+          <summary>More for this piece</summary>
+          <div class="row">
+            <button data-act="flip">Flip</button>
+            <button data-act="invert">Upside down</button>
+            <button data-act="front">Bring to front</button>
+            <button data-act="back">Send to back</button>
+            <button data-act="clear">Tidy overlaps</button>
+          </div>
+          <p class="small">Tidy overlaps leaves a one-stitch gap where this piece crosses another, so both stay readable.</p>
+        </details>
+      </div>
+
+      <aside class="panel" aria-label="Journal tools">
+        <div class="panel-tabs" role="tablist">
+          <button role="tab" data-panel="size" aria-controls="panel-size">Size</button>
+          <button role="tab" data-panel="colors" aria-controls="panel-colors">Colors</button>
+          <button role="tab" data-panel="letters" aria-controls="panel-letters">Letters</button>
+          <button role="tab" data-panel="designs" aria-controls="panel-designs">Designs</button>
+          <button role="tab" data-panel="print" aria-controls="panel-print">Print</button>
+        </div>
+
+        <div class="stack" id="panel-size" role="tabpanel">
+          <div class="pair">
+            <label>Notebook <select id="notebook"></select></label>
+            <label>Units
+              <select id="unit">
+                <option value="in">Inches</option>
+                <option value="cm">Centimeters</option>
+                <option value="mm">Millimeters</option>
+              </select>
+            </label>
+          </div>
+          <div class="pair">
+            <label><span>Width, <span class="unit"></span></span> <input type="number" id="width" min="0" step="any" inputmode="decimal"></label>
+            <label><span>Height, <span class="unit"></span></span> <input type="number" id="height" min="0" step="any" inputmode="decimal"></label>
+          </div>
+          <div class="pair">
+            <label><span>Spine thickness, <span class="unit"></span></span> <input type="number" id="spine" min="0" step="any" inputmode="decimal"></label>
+            <label>Stitch spacing, mm <input type="number" id="spacing" min="0" step="any" inputmode="decimal"></label>
+          </div>
+          <p id="size-note" role="status"></p>
+          <label><span>Margin guide, <span class="unit"></span></span> <input type="number" id="clear" min="0" step="any" inputmode="decimal"></label>
+          <p class="small">Draws a dashed line that far in from every side, to show where to stop.</p>
+          <button id="same-size">Use this size for every journal</button>
+        </div>
+
+        <div class="stack" id="panel-colors" role="tabpanel" hidden>
+          <h3 id="cover-title"></h3>
+          <div class="swatches" id="covers"></div>
+          <h3 id="thread-title"></h3>
+          <div class="swatches" id="threads"></div>
+          <p class="small" id="thread-tip">To color one piece on its own, tap it on the cover first.</p>
+          <button id="thread-all">Use this thread on everything</button>
+        </div>
+
+        <div class="stack" id="panel-letters" role="tabpanel" hidden>
+          <form class="stack" id="text-form">
+            <label><span id="text-label"></span> <input type="text" id="text" placeholder="A name, initials or a year" maxlength="24" autocomplete="off" enterkeyhint="done"></label>
+            <button class="go" id="add-text"></button>
+            <p class="small" id="fit" role="status" hidden></p>
+            <div class="row" id="fit-fixes" hidden></div>
+            <div id="preview" hidden></div>
+            <div class="styles" id="styles" role="group" aria-label="Letter style"></div>
+          </form>
+          <h3>Single letters</h3>
+          <p class="small drag-tip"></p>
+          <div class="tray" id="letter-tray"></div>
+        </div>
+
+        <div class="stack" id="panel-designs" role="tabpanel" hidden>
+          <p class="small drag-tip"></p>
+          <div class="tray large" id="design-tray"></div>
+          <p id="no-designs" hidden>There are no designs in your set yet.</p>
+          <p class="small" id="hidden-designs" hidden><span id="hidden-count"></span> <a href="#designs" id="choose-more">Choose designs</a></p>
+          <p class="small">Want something else? <a href="#draw">Draw your own</a>.</p>
+        </div>
+
+        <div class="stack" id="panel-print" role="tabpanel" hidden>
+          <p>Each side prints at true size on a grid the size of your journal, without the spine.</p>
+          <label>Sides
+            <select id="sides">
+              <option value="stitched">Every side that has stitches</option>
+              <option value="both">Front and back</option>
+              <option value="front">Front only</option>
+              <option value="back">Back only</option>
+            </select>
+          </label>
+          <div class="pair">
+            <label>Stitches
+              <select id="stitch-look">
+                <option value="cross">Color crosses</option>
+                <option value="square">Black squares</option>
+              </select>
+            </label>
+            <label>Paper
+              <select id="paper">
+                <option value="letter">US Letter</option>
+                <option value="a4">A4</option>
+              </select>
+            </label>
+          </div>
+          <p class="notice" id="not-printed" hidden></p>
+          <button class="go" id="print-journal">Download template (PDF)</button>
+          <div class="notice" id="cut-off" hidden></div>
+          <button id="print-all">All journals in one PDF</button>
+          <p class="small" id="all-counts"></p>
+          <button id="save-picture">Save mockup picture</button>
+          <ol class="small steps">
+            <li>Print at 100%, with “fit to page” off. Check that the 5 cm line measures 5 cm.</li>
+            <li id="cut-step"></li>
+            <li>Poke a hole at the corners of each cross, then take the paper off and stitch.</li>
+          </ol>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- Letters and Designs share this section -->
+  <section id="section-library" hidden>
+    <div class="section-head">
+      <h2 id="library-title"></h2>
+      <div class="row">
+        <button id="review-open">Choose designs</button>
+        <button class="link" id="library-pdf"></button>
+        <button class="link" id="blank-grid">Blank grid (PDF)</button>
+      </div>
+    </div>
+    <div class="notice" id="review-ask" hidden>
+      <p><strong>Pick your favorites.</strong> Check the designs you like and the rest will be tucked away.</p>
+      <button class="go" id="review-start">Choose designs to keep</button>
+    </div>
+    <p id="review-help" hidden>Tap the designs you like, then press Keep. The rest are only hidden, so you can bring them back.</p>
+    <div class="row" id="library-groups" role="group" aria-label="Show"></div>
+    <div id="library-list"></div>
+    <p id="library-empty" hidden>There are no designs in your set. Press Choose designs to pick some, or <a href="#draw">draw your own</a>.</p>
+    <div id="review-bar" hidden>
+      <span id="review-count" role="status"></span>
+      <button id="review-all">Check all</button>
+      <button id="review-cancel">Cancel</button>
+      <button class="go" id="review-done"></button>
+    </div>
+  </section>
+
+  <section id="section-draw" hidden>
+    <div class="section-head">
+      <h2 class="stitched">Draw your own</h2>
+    </div>
+    <div class="studio">
+      <div class="stack">
+        <div class="row" id="draw-tools">
+          <div class="segment" role="group" aria-label="Tool">
+            <button data-tool="pen">Stitch</button>
+            <button data-tool="rub">Erase</button>
+            <button data-tool="fill">Fill</button>
+            <button data-tool="move" hidden>Move</button>
+          </div>
+          <button id="draw-undo">Undo</button>
+          <button id="draw-redo">Redo</button>
+          <button id="zoom">Zoom in</button>
+        </div>
+        <div id="pad-room"><canvas id="pad" role="img" aria-label="Drawing grid"></canvas></div>
+        <p class="small" id="pad-note" role="status"></p>
+      </div>
+      <div class="panel stack">
+        <label>Name <input type="text" id="drawing-name" maxlength="40" placeholder="My chart" enterkeyhint="done"></label>
+        <button class="go" id="save-drawing">Save to my designs</button>
+        <div class="grid-2">
+          <button id="new-drawing">Start a new one</button>
+          <button id="drawing-pdf">Download (PDF)</button>
+        </div>
+        <label>Start from a design <select id="start-from"></select></label>
+        <h3>Grid size</h3>
+        <div class="pair">
+          <label>Stitches wide <input type="number" id="grid-width" min="5" max="120" inputmode="numeric"></label>
+          <label>Stitches tall <input type="number" id="grid-height" min="5" max="120" inputmode="numeric"></label>
+        </div>
+        <div class="pair">
+          <label>Quick sizes
+            <select id="grid-preset">
+              <option value="0">20 x 20</option>
+              <option value="1">30 x 30</option>
+              <option value="2">40 x 40</option>
+              <option value="3">60 x 60</option>
+              <option value="cover" id="cover-grid">My cover</option>
+              <option value="custom">Custom size</option>
+            </select>
+          </label>
+          <button id="trim-grid">Fit to drawing</button>
+        </div>
+        <p class="small" id="grid-note"></p>
+        <h3>Helpers</h3>
+        <div class="grid-2">
+          <button id="mirror-x" aria-pressed="false">Mirror sideways</button>
+          <button id="mirror-y" aria-pressed="false">Mirror up and down</button>
+        </div>
+        <div class="grid-4" role="group" aria-label="Move the whole drawing">
+          <button data-shift="-1,0" aria-label="Move the drawing left">←</button>
+          <button data-shift="1,0" aria-label="Move the drawing right">→</button>
+          <button data-shift="0,-1" aria-label="Move the drawing up">↑</button>
+          <button data-shift="0,1" aria-label="Move the drawing down">↓</button>
+        </div>
+        <div class="grid-2">
+          <button id="swap">Swap stitches</button>
+          <button id="clear-grid">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="page">
+    <p class="small" id="saved-where"></p>
+    <div class="row">
+      <button class="link" id="backup" disabled>Save a backup file</button>
+      <button class="link" id="restore" disabled>Open a backup file</button>
+      <input type="file" id="restore-file" accept=".json,application/json" hidden>
+    </div>
+  </div>
+</footer>
+
+<dialog id="chart" aria-labelledby="chart-title">
+  <div class="dialog-head">
+    <div>
+      <h2 id="chart-title"></h2>
+      <p class="small" id="chart-note"></p>
+    </div>
+    <button id="chart-close">Close</button>
+  </div>
+  <canvas id="chart-canvas"></canvas>
+  <div class="row">
+    <select id="chart-journal" aria-label="Journal"></select>
+    <button class="go" id="chart-add">Add to journal</button>
+    <button id="chart-edit">Edit</button>
+    <button id="chart-copy">Make my own</button>
+    <button id="chart-pdf">Download (PDF)</button>
+    <button id="chart-delete">Delete</button>
+  </div>
+</dialog>
+
+<dialog id="name-dialog" aria-labelledby="name-title">
+  <form class="stack" id="name-form" method="dialog">
+    <h2 id="name-title"></h2>
+    <input type="text" id="name" maxlength="40" aria-labelledby="name-title" autocomplete="off">
+    <div class="row">
+      <button class="go">Save name</button>
+      <button type="button" id="name-cancel">Keep it as it is</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="say" role="status" hidden></div>
+<noscript><p class="page">This page needs JavaScript to draw the charts.</p></noscript>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

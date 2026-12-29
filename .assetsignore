@@ -1,0 +1,7 @@
+# Only these files go on the website. Everything else in this repo stays off it.
+/*
+!/index.html
+!/css
+!/fonts
+!/img
+!/js
