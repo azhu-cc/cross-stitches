@@ -1,5 +1,7 @@
 # panana x bread
 
+You can access this on the web here: https://stitches.panana.workers.dev
+
 Plan a cross stitch cover for a notebook. See the stitches on the cover in color, then print a true-size template to lay on top and stitch through.
 
 ## Get the app
